@@ -1516,7 +1516,8 @@ service cloud.firestore {
     function showAuthView() {
       const loader = document.getElementById('auth-loading-view');
       if (loader) loader.classList.add('hidden');
-      showAuthView();
+      document.getElementById('app-view').classList.add('hidden');
+      document.getElementById('auth-view').classList.remove('hidden');
     }
 
     function enterApp() {
@@ -1686,8 +1687,7 @@ service cloud.firestore {
       localStorage.removeItem('oodooit_active_demo');
       currentUser = null;
       transactions = [];
-      document.getElementById('app-view').classList.add('hidden');
-      document.getElementById('auth-view').classList.remove('hidden');
+      showAuthView();
       showToast('Kamu sudah keluar dari akun.', '👋');
     }
 
