@@ -184,14 +184,14 @@
                 <p id="nav-dropdown-name" class="text-sm font-bold text-slate-900 dark:text-white truncate">Pengguna</p>
                 <p id="nav-dropdown-email" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></p>
               </div>
-              <a id="nav-dropdown-member" href="/finance/member-area/#saldo"
+              <a id="nav-dropdown-member" href="member-area"
                 class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-800 hover:text-brand-700 dark:hover:text-brand-300 transition">
                 <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                 </svg>
                 <span>Member Area</span>
               </a>
-              <a id="nav-dropdown-settings" href="/finance/member-area/#profil"
+              <a id="nav-dropdown-settings" href="member-area/#settings"
                 class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-800 hover:text-brand-700 dark:hover:text-brand-300 transition">
                 <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -233,8 +233,8 @@
       <div id="mobile-auth-footer" class="pt-2 mt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
         <a id="mobile-member-btn" href="./member-area/?action=login" data-member-link="true" data-query="action=login" class="w-full text-center px-3 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">Login/Register</a>
         <div id="mobile-user-links" class="hidden grid grid-cols-3 gap-2">
-          <a href="/finance/member-area/#saldo" class="text-center px-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Member Area</a>
-          <a href="/finance/member-area/#profil" class="text-center px-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Settings</a>
+          <a href="member-area" class="text-center px-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Member Area</a>
+          <a href="member-area/#settings" class="text-center px-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Settings</a>
           <button id="mobile-logout-btn" type="button" class="text-center px-2 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-xs font-bold">Logout</button>
         </div>
       </div>
@@ -948,7 +948,8 @@
         rose: 'bg-rose-600'
       };
       const profilePath = isFileProtocol ? './member-area/index.html#profil' : '/finance/member-area/#profil';
-      const memberAreaPath = isFileProtocol ? './member-area/index.html#saldo' : '/finance/member-area/#saldo';
+      const memberAreaPath = isFileProtocol ? './member-area/index.html' : 'member-area';
+      const settingsPath = isFileProtocol ? './member-area/index.html#settings' : 'member-area/#settings';
 
       function getStoredSessionUser() {
         try {
@@ -1010,6 +1011,7 @@
           localStorage.removeItem('oodooit_active_uid');
           localStorage.removeItem('oodooit_active_user');
           localStorage.removeItem('oodooit_active_demo');
+          localStorage.setItem('oodooit_force_logout', '1');
         } catch (e) {}
         closeUserDropdown();
         if (mobileMenu) mobileMenu.classList.add('hidden');
@@ -1037,7 +1039,7 @@
         const mobUserLinks = document.getElementById('mobile-user-links');
 
         if (navDropMember) navDropMember.setAttribute('href', memberAreaPath);
-        if (navDropSettings) navDropSettings.setAttribute('href', profilePath);
+        if (navDropSettings) navDropSettings.setAttribute('href', settingsPath);
 
         if (user && user.name) {
           if (navMember) navMember.classList.add('hidden');
