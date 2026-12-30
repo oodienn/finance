@@ -166,16 +166,14 @@
             Data setiap akun terpisah rapi. Catat pemasukan &amp; pengeluaran harian, pantau grafik rekap bulanan, dan dapatkan pop-up pengingat boros atau pujian konfeti otomatis!
           </p>
 
-          <div id="auth-storage-banner" class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-xs sm:text-sm text-amber-900 dark:text-amber-200 flex items-start justify-between gap-3">
+          <div id="auth-storage-banner" class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-xs sm:text-sm text-amber-900 dark:text-amber-200 flex items-center gap-3">
+            <span id="auth-storage-dot" class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
             <div>
-              <p class="font-bold" id="auth-storage-title">Mode Akun Lokal (Siap Pakai)</p>
-              <p class="text-amber-800/90 dark:text-amber-300/90 mt-1" id="auth-storage-desc">
-                Konfigurasi Firebase belum diisi, jadi akun disimpan terpisah di browser ini. Mau sinkron lintas perangkat via Cloud?
+              <p class="font-bold" id="auth-storage-title">Status server: Offline</p>
+              <p class="text-amber-800/90 dark:text-amber-300/90 mt-0.5" id="auth-storage-desc">
+                Sedang memeriksa koneksi server. Data akan tetap aman di perangkat ini.
               </p>
             </div>
-            <button type="button" onclick="openFirebaseGuide()" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-200/80 dark:bg-amber-900/70 font-bold text-xs hover:opacity-90">
-              Setup Cloud
-            </button>
           </div>
 
           <div class="grid grid-cols-2 gap-3 text-sm">
@@ -299,14 +297,13 @@
       </div>
 
       <div class="px-3 pt-3">
-        <button id="sidebar-mode-badge" type="button" onclick="openFirebaseGuide()"
-          class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs font-semibold flex items-center justify-between hover:opacity-90 transition">
+        <div id="sidebar-mode-badge"
+          class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs font-semibold flex items-center justify-between">
           <span class="flex items-center gap-2">
             <span id="sidebar-mode-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-            <span id="sidebar-mode-label">Mode Lokal</span>
+            <span id="sidebar-mode-label">Status server: Offline</span>
           </span>
-          <span class="text-[10px] text-slate-400">Info</span>
-        </button>
+        </div>
       </div>
 
       <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
@@ -333,6 +330,10 @@
         <button type="button" data-route="profil" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
           <span class="flex items-center gap-3"><span>👤</span><span>Profil &amp; Akun</span></span>
           <span class="text-[10px] font-mono opacity-60">#profil</span>
+        </button>
+        <button type="button" data-route="settings" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <span class="flex items-center gap-3"><span>⚙️</span><span>Settings</span></span>
+          <span class="text-[10px] font-mono opacity-60">#settings</span>
         </button>
 
         <div class="pt-4 mt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-1">
@@ -376,13 +377,7 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h1 id="topbar-title" class="text-base sm:text-lg font-extrabold truncate">Ringkasan Saldo</h1>
-              <button id="topbar-hash-btn" type="button" onclick="copyCurrentRouteHash()"
-                class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 font-mono text-[11px] font-bold hover:opacity-80">
-                #saldo
-              </button>
-            </div>
+            <h1 id="topbar-title" class="text-base sm:text-lg font-extrabold truncate">Ringkasan Saldo</h1>
           </div>
         </div>
 
@@ -950,6 +945,139 @@
           </div>
         </section>
 
+      
+        <!-- ROUTE: #settings -->
+        <section id="page-settings" class="hidden space-y-6">
+          <div>
+            <h2 class="text-xl font-extrabold">Pengaturan Akun</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kelola identitas akun, penghasilan, preferensi aplikasi, keamanan password, hingga penghapusan akun.</p>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <!-- Kolom Kiri: Profil Utama & Password -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Informasi Akun -->
+              <form id="settings-account-form" class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <h3 class="text-base font-bold">Informasi Pribadi &amp; Penghasilan</h3>
+                <div>
+                  <label class="block text-xs font-bold text-slate-500 mb-1">Email Akun</label>
+                  <input id="set-email" type="email" disabled
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/50 text-sm text-slate-500 cursor-not-allowed" />
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Ubah Nama Lengkap</label>
+                    <input id="set-name" type="text" required
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Pekerjaan / Status</label>
+                    <input id="set-job" type="text" placeholder="Contoh: Karyawan / Freelancer"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-500 mb-1">Penghasilan Bulanan (Rp)</label>
+                  <input id="set-income" type="number" min="0" step="100000" placeholder="Contoh: 8000000"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div class="flex justify-end pt-1">
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition">
+                    Simpan Informasi
+                  </button>
+                </div>
+              </form>
+
+              <!-- Ubah Password -->
+              <form id="settings-password-form" class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-base font-bold">Keamanan &amp; Ubah Password</h3>
+                  <span class="text-[11px] font-semibold text-slate-400">Min. 6 karakter</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-500 mb-1">Password Saat Ini</label>
+                  <input id="set-pw-current" type="password" required placeholder="Masukkan password lama"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Password Baru</label>
+                    <input id="set-pw-new" type="password" required minlength="6" placeholder="Minimal 6 karakter"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Konfirmasi Password Baru</label>
+                    <input id="set-pw-confirm" type="password" required minlength="6" placeholder="Ulangi password baru"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <button type="button" onclick="handleForgotPassword()" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">
+                    Kirim link reset via email
+                  </button>
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm hover:opacity-90 transition">
+                    Ubah Password
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Kolom Kanan: Preferensi & Danger Zone -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <h3 class="text-base font-bold">Preferensi Aplikasi</h3>
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-semibold">Tampilan Gelap / Terang</p>
+                    <p class="text-xs text-slate-500">Sesuaikan kenyamanan visual.</p>
+                  </div>
+                  <button type="button" onclick="toggleTheme()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    Ganti Tema
+                  </button>
+                </div>
+                <label class="flex items-center justify-between gap-3 cursor-pointer pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div>
+                    <p class="text-sm font-semibold">Pop-up otomatis</p>
+                    <p class="text-xs text-slate-500">Peringatan boros &amp; pujian menabung.</p>
+                  </div>
+                  <input id="set-auto-popup" type="checkbox" class="w-5 h-5 accent-brand-600 rounded" />
+                </label>
+                <label class="flex items-center justify-between gap-3 cursor-pointer pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div>
+                    <p class="text-sm font-semibold">Pengingat harian</p>
+                    <p class="text-xs text-slate-500">Evaluasi singkat saat pertama dibuka.</p>
+                  </div>
+                  <input id="set-daily-popup" type="checkbox" class="w-5 h-5 accent-brand-600 rounded" />
+                </label>
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                  <span class="text-slate-500 font-semibold">Mata Uang &amp; Bahasa</span>
+                  <span class="font-bold">IDR (Rp) • Bahasa Indonesia</span>
+                </div>
+                <button type="button" onclick="exportBackupJSON()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+                  ⬇ Unduh Backup Data (JSON)
+                </button>
+              </div>
+
+              <!-- Danger Zone -->
+              <div class="p-5 sm:p-6 rounded-3xl bg-rose-50/70 dark:bg-rose-950/30 border-2 border-rose-200 dark:border-rose-900 space-y-3">
+                <div>
+                  <h3 class="text-base font-extrabold text-rose-700 dark:text-rose-400">Danger Zone</h3>
+                  <p class="text-xs text-rose-600/90 dark:text-rose-300/80 mt-0.5">Tindakan di bawah ini bersifat permanen dan tidak bisa dibatalkan.</p>
+                </div>
+                <button type="button" onclick="confirmClearAllTx()" class="w-full py-2.5 px-4 rounded-xl border border-rose-300 dark:border-rose-800 bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-xs font-bold text-left transition">
+                  🗑 Hapus Semua Riwayat Transaksi
+                </button>
+                <button type="button" onclick="handleLogout()" class="w-full py-2.5 px-4 rounded-xl border border-rose-300 dark:border-rose-800 bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-xs font-bold text-left transition">
+                  ↪ Keluar dari Akun
+                </button>
+                <button type="button" onclick="confirmDeleteAccount()" class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition shadow-sm">
+                  ⚠️ Hapus Akun Permanen
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </main>
     </div>
 
@@ -1070,36 +1198,6 @@
     </div>
   </div>
 
-  <!-- MODAL: Firebase Setup Guide -->
-  <div id="firebase-guide-modal" class="hidden fixed inset-0 z-[115] flex items-center justify-center p-4 bg-slate-900/60 modal-backdrop">
-    <div class="animate-pop w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-        <h3 class="text-base font-extrabold">🔥 Hubungkan Firebase Auth &amp; Firestore</h3>
-        <button type="button" onclick="closeFirebaseGuide()" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-lg">×</button>
-      </div>
-      <div class="p-6 space-y-4 overflow-y-auto text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        <p id="fb-guide-status" class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs font-semibold text-amber-800 dark:text-amber-200"></p>
-        <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm">
-          <li>Buat project gratis di <strong>Firebase Console</strong>, lalu aktifkan <strong>Authentication</strong> (Email/Password &amp; Google) serta <strong>Cloud Firestore</strong>.</li>
-          <li>Tambahkan Web App di Project Settings, salin objek <code class="font-mono text-xs px-1 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">firebaseConfig</code>.</li>
-          <li>Buka file <code class="font-mono text-xs px-1 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">member-area/index.html</code> dan ganti nilai <code class="font-mono text-xs">FIREBASE_CONFIG</code> di bagian atas script.</li>
-          <li>Tempel Firestore Rules berikut agar tiap pengguna hanya bisa membaca &amp; menulis datanya sendiri:</li>
-        </ol>
-        <pre class="p-3 rounded-xl bg-slate-900 text-emerald-300 text-[11px] overflow-x-auto font-mono">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-  }
-}</pre>
-      </div>
-      <div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
-        <button type="button" onclick="closeFirebaseGuide()" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">Mengerti</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     /*************************************************************************
      * KONFIGURASI FIREBASE (Opsional — untuk sinkronisasi Cloud lintas HP/PC)
@@ -1175,14 +1273,15 @@ service cloud.firestore {
       { id: 'rose', cls: 'bg-rose-600' },
     ];
 
-    const ROUTES = ['saldo', 'transaksi', 'rekap', 'chat', 'tips', 'profil'];
+    const ROUTES = ['saldo', 'transaksi', 'rekap', 'chat', 'tips', 'profil', 'settings'];
     const ROUTE_TITLES = {
       saldo: 'Ringkasan Saldo',
       transaksi: 'Catat Transaksi',
       rekap: 'Rekap Keuangan Bulanan',
       chat: 'Asisten Chat & Scan Struk',
       tips: 'Tips & Pop-Up Pintar',
-      profil: 'Profil & Pengaturan'
+      profil: 'Profil & Akun',
+      settings: 'Pengaturan Akun'
     };
 
     const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -1191,6 +1290,7 @@ service cloud.firestore {
     const DEFAULT_PROFILE = {
       name: 'Pengguna Baru',
       job: 'Pekerja Kreatif',
+      monthlyIncome: 0,
       goal: 'Dana darurat & konsisten menabung',
       avatarColor: 'emerald',
       monthlyBudget: 5500000,
@@ -1494,26 +1594,36 @@ service cloud.firestore {
     }
 
     function updateStorageBadges() {
+      const isOnline = usingCloud && navigator.onLine;
       const dot = document.getElementById('sidebar-mode-dot');
       const lbl = document.getElementById('sidebar-mode-label');
+      const authDot = document.getElementById('auth-storage-dot');
       const authTitle = document.getElementById('auth-storage-title');
       const authDesc = document.getElementById('auth-storage-desc');
       const authBanner = document.getElementById('auth-storage-banner');
       const googleBtn = document.getElementById('google-login-btn');
 
-      if (usingCloud && (!currentUser || !currentUser.isDemo)) {
+      if (isOnline && (!currentUser || !currentUser.isDemo)) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        lbl.textContent = 'Firebase Cloud';
-        authBanner.className = 'p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-xs sm:text-sm text-emerald-900 dark:text-emerald-200 flex items-start justify-between gap-3';
-        authTitle.textContent = 'Terhubung ke Firebase Cloud';
-        authDesc.textContent = 'Akun dan catatan keuanganmu tersinkronisasi aman di Cloud Firestore lintas perangkat.';
+        lbl.textContent = 'Status server: Online';
+        if (authDot) authDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+        authBanner.className = 'p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-xs sm:text-sm text-emerald-900 dark:text-emerald-200 flex items-center gap-3';
+        authTitle.textContent = 'Status server: Online';
+        authDesc.textContent = 'Server aktif dan siap menyinkronkan data akunmu secara real-time.';
         googleBtn.classList.remove('hidden');
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-amber-500';
-        lbl.textContent = currentUser?.isDemo ? 'Mode Demo Lokal' : 'Mode Lokal';
-        googleBtn.classList.toggle('hidden', !usingCloud);
+        lbl.textContent = currentUser?.isDemo ? 'Status server: Offline (Demo)' : 'Status server: Offline';
+        if (authDot) authDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
+        authBanner.className = 'p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-xs sm:text-sm text-amber-900 dark:text-amber-200 flex items-center gap-3';
+        authTitle.textContent = 'Status server: Offline';
+        authDesc.textContent = 'Koneksi server tidak aktif. Data sementara disimpan di perangkat ini.';
+        googleBtn.classList.toggle('hidden', !isOnline);
       }
     }
+
+    window.addEventListener('online', updateStorageBadges);
+    window.addEventListener('offline', updateStorageBadges);
 
     function showAuthView() {
       const loader = document.getElementById('auth-loading-view');
@@ -1547,7 +1657,7 @@ service cloud.firestore {
       syncLandingAuthCache();
       populateCategoryFilter();
       const rawHash = (window.location.hash || '').replace('#', '').toLowerCase();
-      const hashRoute = rawHash === 'settings' ? 'profil' : rawHash;
+      const hashRoute = rawHash;
       navigate(ROUTES.includes(hashRoute) ? hashRoute : 'saldo', false);
       renderAll();
 
@@ -1724,7 +1834,8 @@ service cloud.firestore {
         btn.classList.toggle('active', btn.getAttribute('data-route') === route);
       });
       document.getElementById('topbar-title').textContent = ROUTE_TITLES[route];
-      document.getElementById('topbar-hash-btn').textContent = '#' + route;
+      const hashBtn = document.getElementById('topbar-hash-btn');
+      if (hashBtn) hashBtn.textContent = '#' + route;
       if (updateHash && window.location.hash !== '#' + route) {
         history.pushState(null, '', '#' + route);
       }
@@ -1867,6 +1978,7 @@ service cloud.firestore {
       else if (currentRoute === 'tips') renderTipsPage();
       else if (currentRoute === 'chat') renderChatPage();
       else if (currentRoute === 'profil') renderProfilPage();
+      else if (currentRoute === 'settings') renderSettingsPage();
     }
 
     function updateSidebarUser() {
@@ -2352,6 +2464,48 @@ service cloud.firestore {
           <p class="text-xs font-extrabold mt-1.5">${b.title}</p>
           <p class="text-[10px] text-slate-500">${b.desc}</p>
         </div>`).join('');
+    }
+
+
+    function renderSettingsPage() {
+      const emailEl = document.getElementById('set-email');
+      if (!emailEl) return;
+      emailEl.value = currentUser?.email || '';
+      document.getElementById('set-name').value = userProfile.name || '';
+      document.getElementById('set-job').value = userProfile.job || '';
+      document.getElementById('set-income').value = userProfile.monthlyIncome || '';
+      document.getElementById('set-auto-popup').checked = Boolean(userProfile.autoPopup);
+      document.getElementById('set-daily-popup').checked = Boolean(userProfile.dailyPopup);
+    }
+
+    function confirmDeleteAccount() {
+      openConfirm(
+        'Hapus Akun Permanen?',
+        'Seluruh profil, riwayat transaksi, dan akses akun ini akan dihapus permanen. Lanjutkan?',
+        'Ya, Hapus Akun',
+        async () => {
+          try {
+            if (usingCloud && fbAuth && fbAuth.currentUser && !currentUser.isDemo) {
+              const uid = currentUser.uid;
+              const col = fbDb.collection('users').doc(uid).collection('transactions');
+              const snap = await col.get();
+              const batch = fbDb.batch();
+              snap.docs.forEach(d => batch.delete(d.ref));
+              batch.delete(fbDb.collection('users').doc(uid));
+              await batch.commit();
+              await fbAuth.currentUser.delete();
+            } else if (currentUser) {
+              const users = getLocalUsers().filter(u => u.uid !== currentUser.uid);
+              saveLocalUsers(users);
+              localStorage.removeItem(localDataKey(currentUser.uid));
+            }
+            await handleLogout();
+            showToast('Akun berhasil dihapus permanen.', '🗑');
+          } catch (err) {
+            showToast('Gagal menghapus akun: ' + (err.message || 'Silakan login ulang terlebih dahulu.'), '⚠️');
+          }
+        }
+      );
     }
 
     async function selectAvatarColor(colorId) {
@@ -3272,6 +3426,74 @@ service cloud.firestore {
         showToast(e.target.checked ? 'Pengingat harian aktif' : 'Pengingat harian dimatikan');
       });
 
+
+      const setAccForm = document.getElementById('settings-account-form');
+      if (setAccForm) {
+        setAccForm.addEventListener('submit', async e => {
+          e.preventDefault();
+          userProfile.name = document.getElementById('set-name').value.trim() || 'Pengguna';
+          userProfile.job = document.getElementById('set-job').value.trim();
+          userProfile.monthlyIncome = Math.max(0, Number(document.getElementById('set-income').value) || 0);
+          if (usingCloud && fbAuth?.currentUser && !currentUser.isDemo) {
+            try { await fbAuth.currentUser.updateProfile({ displayName: userProfile.name }); } catch {}
+          }
+          await persistProfile();
+          renderAll();
+          showToast('Informasi akun berhasil diperbarui!', '✓');
+        });
+      }
+
+      const setPwForm = document.getElementById('settings-password-form');
+      if (setPwForm) {
+        setPwForm.addEventListener('submit', async e => {
+          e.preventDefault();
+          const curPw = document.getElementById('set-pw-current').value;
+          const newPw = document.getElementById('set-pw-new').value;
+          const confirmPw = document.getElementById('set-pw-confirm').value;
+
+          if (newPw.length < 6) return showToast('Password baru minimal 6 karakter.', '⚠️');
+          if (newPw !== confirmPw) return showToast('Konfirmasi password baru tidak cocok.', '⚠️');
+          if (currentUser?.isDemo) return showToast('Password tidak dapat diubah pada Akun Demo.', 'ℹ️');
+
+          try {
+            if (usingCloud && fbAuth?.currentUser) {
+              const cred = firebase.auth.EmailAuthProvider.credential(currentUser.email, curPw);
+              await fbAuth.currentUser.reauthenticateWithCredential(cred);
+              await fbAuth.currentUser.updatePassword(newPw);
+            } else {
+              const users = getLocalUsers();
+              const idx = users.findIndex(u => u.uid === currentUser.uid);
+              if (idx < 0 || users[idx].hash !== simpleHash(curPw + currentUser.email)) {
+                return showToast('Password saat ini salah.', '⚠️');
+              }
+              users[idx].hash = simpleHash(newPw + currentUser.email);
+              saveLocalUsers(users);
+            }
+            e.target.reset();
+            showToast('Password berhasil diubah!', '✓');
+          } catch (err) {
+            showToast('Gagal mengubah password: ' + (err.message || 'Periksa password saat ini.'), '⚠️');
+          }
+        });
+      }
+
+      const setAutoPopup = document.getElementById('set-auto-popup');
+      if (setAutoPopup) {
+        setAutoPopup.addEventListener('change', async e => {
+          userProfile.autoPopup = e.target.checked;
+          await persistProfile();
+          showToast(e.target.checked ? 'Pop-up otomatis aktif' : 'Pop-up otomatis dimatikan');
+        });
+      }
+      const setDailyPopup = document.getElementById('set-daily-popup');
+      if (setDailyPopup) {
+        setDailyPopup.addEventListener('change', async e => {
+          userProfile.dailyPopup = e.target.checked;
+          await persistProfile();
+          showToast(e.target.checked ? 'Pengingat harian aktif' : 'Pengingat harian dimatikan');
+        });
+      }
+
       document.getElementById('profile-form').addEventListener('submit', async e => {
         e.preventDefault();
         userProfile.name = document.getElementById('prof-name').value.trim() || 'Pengguna';
@@ -3293,7 +3515,7 @@ service cloud.firestore {
       window.addEventListener('hashchange', () => {
         if (!currentUser) return;
         const rawH = (window.location.hash || '').replace('#', '').toLowerCase();
-        const h = rawH === 'settings' ? 'profil' : rawH;
+        const h = rawH;
         if (ROUTES.includes(h) && h !== currentRoute) navigate(h, false);
       });
 
