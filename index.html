@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ooDOOIT — Catat Pemasukan &amp; Pengeluaran Bulanan Tanpa Ribet</title>
+  <meta name="description" content="ooDOOIT adalah aplikasi web pencatat keuangan bulanan dengan multi-dompet, rekap otomatis, ekspor CSV, serta pop-up pengingat boros dan pujian menabung." />
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet Terpisah -->
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <!-- ========================================================= -->
+  <!-- NAVBAR UTAMA                                              -->
+  <!-- ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="#beranda" class="brand" aria-label="Beranda ooDOOIT">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ooDOOIT</span>
+          <span class="brand-tag">Keuangan Bulanan Pintar</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Seksi">
+        <a href="#fitur" data-nav-link="fitur">#fitur</a>
+        <a href="#cara-kerja" data-nav-link="cara-kerja">#cara-kerja</a>
+        <a href="#dompet" data-nav-link="dompet">#dompet</a>
+        <a href="#tips-pintar" data-nav-link="tips-pintar">#tips-pintar</a>
+        <a href="#pratinjau" data-nav-link="pratinjau">#pratinjau</a>
+        <a href="#faq" data-nav-link="faq">#faq</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="/member-area" class="btn btn--ghost btn--sm" data-member-link>Masuk</a>
+        <a href="/member-area?tab=register" class="btn btn--primary btn--sm" data-member-link>Mulai Gratis</a>
+      </div>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Drawer Mobile -->
+    <div class="mobile-drawer hidden" id="mobileDrawer">
+      <a href="#beranda" data-drawer-link>#beranda</a>
+      <a href="#fitur" data-drawer-link>#fitur</a>
+      <a href="#cara-kerja" data-drawer-link>#cara-kerja</a>
+      <a href="#dompet" data-drawer-link>#dompet</a>
+      <a href="#tips-pintar" data-drawer-link>#tips-pintar</a>
+      <a href="#pratinjau" data-drawer-link>#pratinjau</a>
+      <a href="#faq" data-drawer-link>#faq</a>
+      <a href="#mulai" data-drawer-link>#mulai</a>
+      <div class="mobile-drawer-cta">
+        <a href="/member-area" class="btn btn--outline btn--full" data-member-link>Masuk Member Area</a>
+        <a href="/member-area?tab=register" class="btn btn--primary btn--full" data-member-link>Daftar Gratis</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- SEKSI 1: #beranda (HERO)                                  -->
+    <!-- ========================================================= -->
+    <section id="beranda" class="hero section-anchor">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="section-hash-row">
+            <a href="#beranda" class="hash-pill" data-copy-hash="#beranda">#Beranda</a>
+            <span class="mini-badge">Web App Keuangan Bulanan</span>
+          </div>
+
+          <h1 class="hero-title">
+            Biar gak kaget akhir bulan, atur uang bareng <span class="text-gradient">ooDOOIT</span>.
+          </h1>
+          <p class="hero-desc">
+            Catat pemasukan dan pengeluaran bulanan dalam hitungan detik, pantau saldo di banyak dompet sekaligus, baca rekap tren otomatis, dan dapatkan pop-up pengingat ramah saat mulai boros atau pujian saat rajin menabung.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/member-area?tab=register" class="btn btn--primary btn--lg" data-member-link>
+              <span>Buka Member Area</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#cara-kerja" class="btn btn--outline btn--lg">Lihat Cara Kerja</a>
+          </div>
+
+          <div class="hero-trust">
+            <span class="trust-item"><span class="trust-dot"></span> Gratis tanpa langganan</span>
+            <span class="trust-item"><span class="trust-dot"></span> Multi-dompet &amp; transfer</span>
+            <span class="trust-item"><span class="trust-dot"></span> Ekspor CSV siap Excel</span>
+            <span class="trust-item"><span class="trust-dot"></span> Siap lokal &amp; Firebase Cloud</span>
+          </div>
+        </div>
+
+        <!-- Ilustrasi Mockup Dashboard -->
+        <div class="hero-visual" aria-label="Ilustrasi antarmuka member area ooDOOIT">
+          <div class="mock-window">
+            <div class="mock-topbar">
+              <div class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="mock-url">oodooit /member-area</span>
+            </div>
+
+            <div class="mock-body">
+              <div class="mock-hero-kpi">
+                <div>
+                  <span class="mock-kpi-label">Total Saldo Semua Dompet</span>
+                  <strong class="mock-kpi-big">Rp 8.450.000</strong>
+                </div>
+                <span class="mock-pill-light">3 Dompet</span>
+              </div>
+
+              <div class="mock-mini-grid">
+                <div class="mock-mini-card">
+                  <span>Pemasukan</span>
+                  <strong class="text-income">Rp 6.500.000</strong>
+                </div>
+                <div class="mock-mini-card">
+                  <span>Pengeluaran</span>
+                  <strong class="text-expense">Rp 2.390.000</strong>
+                </div>
+              </div>
+
+              <div class="mock-budget">
+                <div class="mock-budget-top">
+                  <span>Progres Batas Bulanan</span>
+                  <strong>68% terpakai</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 68%;"></div>
+                </div>
+              </div>
+
+              <div class="mock-mini-bars" aria-hidden="true">
+                <div class="mbar-col"><span class="mbar inc" style="height: 76%"></span><span class="mbar exp" style="height: 44%"></span><small>Okt</small></div>
+                <div class="mbar-col"><span class="mbar inc" style="height: 82%"></span><span class="mbar exp" style="height: 52%"></span><small>Nov</small></div>
+                <div class="mbar-col"><span class="mbar inc" style="height: 92%"></span><span class="mbar exp" style="height: 36%"></span><small>Des</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-tip-card" aria-hidden="true">
+            <div class="float-tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <div>
+              <strong>Rajin Menabung!</strong>
+              <span>Rasio tabunganmu tembus 63% bulan ini</span>
+            </div>
+          </div>
+
+          <p class="visual-caption">Ilustrasi contoh tampilan — angka di dalam aplikasi dihitung dari catatanmu sendiri.</p>
+        </div>
+      </div>
+
+      <!-- Strip Navigasi Hashtag Cepat -->
+      <div class="container">
+        <div class="hash-strip" aria-label="Pintasan hashtag seksi">
+          <span class="hash-strip-label">Loncat cepat:</span>
+          <a href="#fitur">#FiturUtama</a>
+          <a href="#cara-kerja">#CaraKerja</a>
+          <a href="#dompet">#MultiDompet</a>
+          <a href="#tips-pintar">#TipsPintar</a>
+          <a href="#pratinjau">#PratinjauApp</a>
+          <a href="#faq">#FAQ</a>
+          <a href="#mulai">#MulaiSekarang</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEKSI 2: #fitur (FITUR UTAMA)                             -->
+    <!-- ========================================================= -->
+    <section id="fitur" class="section section-alt section-anchor">
+      <div class="container">
+        <div class="section-head">
+          <a href="#fitur" class="hash-pill" data-copy-hash="#fitur" title="Salin tautan #fitur">#FiturUtama</a>
+          <h2>Semua yang kamu butuh untuk rapikan arus kas bulanan</h2>
+          <p>Dirancang ringan, responsif di HP maupun laptop, dan langsung siap dipakai di dalam halaman <code>/member-area</code>.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon fi-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Data Terpisah per Akun</h3>
+            <p>Langsung jalan dengan akun lokal di browser (sandi di-hash SHA-256), atau hubungkan Firebase Auth &amp; Cloud Firestore untuk sinkronisasi cloud.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon fi-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            </div>
+            <h3>Multi-Dompet &amp; Transfer</h3>
+            <p>Pisahkan Tunai, Rekening Bank, E-Wallet, dan Tabungan. Transfer antar dompet otomatis memindah saldo tanpa mengacaukan total pengeluaran.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon fi-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+            </div>
+            <h3>Rekap &amp; Tren 6 Bulan</h3>
+            <p>Pantau perbandingan pemasukan vs pengeluaran enam bulan terakhir, rasio tabungan, rata-rata harian, dan selisih dibanding bulan lalu.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon fi-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg>
+            </div>
+            <h3>Pop-up Tips Pintar</h3>
+            <p>Dapatkan peringatan ramah saat pengeluaran mendekati atau melewati batas, serta pujian beranimasi confetti ketika target tabungan tercapai.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon fi-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3>Filter, Cari &amp; Edit Cepat</h3>
+            <p>Saring transaksi berdasarkan bulan, tahun, jenis, kategori, atau kata kunci catatan. Edit atau hapus catatan kapan saja dengan konfirmasi aman.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon fi-rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            </div>
+            <h3>Ekspor CSV &amp; 6 Lencana</h3>
+            <p>Unduh laporan bulanan ke CSV siap buka di Excel/Google Sheets (UTF-8 BOM) dan kumpulkan lencana disiplin pencatatan di halaman Profil.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEKSI 3: #cara-kerja (3 LANGKAH)                          -->
+    <!-- ========================================================= -->
+    <section id="cara-kerja" class="section section-anchor">
+      <div class="container">
+        <div class="section-head">
+          <a href="#cara-kerja" class="hash-pill" data-copy-hash="#cara-kerja" title="Salin tautan #cara-kerja">#CaraKerja</a>
+          <h2>Tiga langkah sederhana mulai rapi kelola duit</h2>
+          <p>Tidak perlu bikin rumus spreadsheet manual setiap gajian.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <span class="step-num">01</span>
+            <h3>Daftar Akun di /member-area</h3>
+            <p>Masukkan nama, email, kata sandi, dan batas pengeluaran bulanan pilihanmu. Tiga dompet awal langsung siap dipakai.</p>
+            <a href="/member-area?tab=register" class="step-link" data-member-link>Buat akun sekarang &rarr;</a>
+          </article>
+
+          <article class="step-card reveal">
+            <span class="step-num">02</span>
+            <h3>Catat Transaksi &amp; Dompet</h3>
+            <p>Catat setiap pemasukan, pengeluaran, atau transfer antar dompet. Daftar kategori otomatis menyesuaikan jenis transaksi yang kamu pilih.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <span class="step-num">03</span>
+            <h3>Baca Rekap &amp; Ikuti Tips</h3>
+            <p>Cek grafik tren bulanan, ekspor CSV saat perlu arsip, dan pantau evaluasi otomatis ooDOOIT agar tabungan terus bertumbuh.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEKSI 4: #dompet (MULTI-DOMPET)                           -->
+    <!-- ========================================================= -->
+    <section id="dompet" class="section section-alt section-anchor">
+      <div class="container split-grid">
+        <div class="split-copy reveal">
+          <a href="#dompet" class="hash-pill" data-copy-hash="#dompet" title="Salin tautan #dompet">#MultiDompet</a>
+          <h2>Uang di tunai, bank, dan e-wallet tetap satu kendali</h2>
+          <p>Sering bingung berapa total uang asli karena tersebar di beberapa aplikasi? Di halaman <strong>Saldo &amp; Dompet</strong> ooDOOIT, semuanya dihitung otomatis dari saldo awal, transaksi, dan transfer.</p>
+
+          <ul class="check-list">
+            <li>Tambah, ubah warna kartu, dan kelola dompet sesukamu.</li>
+            <li>Fitur <strong>Transfer Antar Dompet</strong> memindah saldo tanpa terhitung sebagai pengeluaran baru.</li>
+            <li>Grafik distribusi membantu melihat komposisi dana di tiap rekening.</li>
+          </ul>
+
+          <a href="/member-area#wallets" class="btn btn--primary" data-member-link>Kelola Dompet di Member Area</a>
+        </div>
+
+        <div class="wallet-showcase reveal" aria-label="Contoh kartu multi-dompet ooDOOIT">
+          <div class="demo-wallet-card dw-emerald">
+            <span class="dw-tag">Tunai</span>
+            <div class="dw-name">Dompet Harian</div>
+            <div class="dw-bal">Rp 450.000</div>
+          </div>
+          <div class="demo-wallet-card dw-ocean">
+            <span class="dw-tag">Rekening Bank</span>
+            <div class="dw-name">Tabungan Utama</div>
+            <div class="dw-bal">Rp 6.800.000</div>
+          </div>
+          <div class="demo-wallet-card dw-plum">
+            <span class="dw-tag">E-Wallet</span>
+            <div class="dw-name">Dompet Digital</div>
+            <div class="dw-bal">Rp 1.200.000</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEKSI 5: #tips-pintar (SIMULATOR INTERAKTIF)              -->
+    <!-- ========================================================= -->
+    <section id="tips-pintar" class="section section-anchor">
+      <div class="container">
+        <div class="section-head">
+          <a href="#tips-pintar" class="hash-pill" data-copy-hash="#tips-pintar" title="Salin tautan #tips-pintar">#TipsPintar</a>
+          <h2>Coba lihat bagaimana ooDOOIT bereaksi terhadap kebiasaanmu</h2>
+          <p>Pilih skenario di bawah untuk mensimulasikan pop-up pengingat ramah atau pujian otomatis yang ada di dalam aplikasi.</p>
+        </div>
+
+        <div class="tips-simulator">
+          <div class="tips-tabs" role="tablist" aria-label="Pilih skenario tips keuangan">
+            <button type="button" class="tips-tab active" data-tip-mode="saver" role="tab" aria-selected="true">Rajin Menabung</button>
+            <button type="button" class="tips-tab" data-tip-mode="warn" role="tab" aria-selected="false">Mendekati Batas</button>
+            <button type="button" class="tips-tab" data-tip-mode="danger" role="tab" aria-selected="false">Mulai Boros / Defisit</button>
+          </div>
+
+          <div class="sim-advisor-card is-good" id="simAdvisorCard">
+            <div class="sim-advisor-head" id="simAdvisorHead">
+              <span class="sim-advisor-badge" id="simBadge">Apresiasi &amp; Pujian • Otomatis</span>
+              <h3 id="simTitle">Mantap banget! Kamu hemat &amp; disiplin</h3>
+              <p id="simSubtitle">Rasio tabunganmu mencapai 42% (melampaui target 20%) dengan surplus Rp 2.730.000. Pertahankan!</p>
+            </div>
+            <div class="sim-advisor-body">
+              <div class="sim-stats">
+                <div><span>Terpakai</span><strong id="simSpent">Rp 1.920.000</strong></div>
+                <div><span>Batas</span><strong id="simBudget">Rp 3.500.000</strong></div>
+                <div><span>Rasio Tabungan</span><strong id="simRate">42%</strong></div>
+              </div>
+              <ul class="sim-tips-list" id="simTipsList">
+                <li>Pindahkan sebagian surplus ke dompet <strong>Tabungan / Dana Darurat</strong> agar tidak terpakai tanpa sengaja.</li>
+                <li>Pengeluaranmu terkendali di <strong>55%</strong> dari batas bulanan.</li>
+                <li>Kebiasaan ini sangat bagus untuk mencapai tujuan finansial jangka panjangmu!</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Mini Slider Simulasi Pengeluaran -->
+          <div class="sim-slider-box">
+            <div class="sim-slider-head">
+              <label for="simExpenseSlider">Geser simulasi pengeluaran dari gaji Rp 6.500.000 (batas Rp 3.500.000):</label>
+              <strong id="simSliderValue">Rp 1.920.000</strong>
+            </div>
+            <input type="range" id="simExpenseSlider" min="500000" max="7000000" step="50000" value="1920000" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEKSI 6: #pratinjau (4 HALAMAN MEMBER AREA)               -->
+    <!-- ========================================================= -->
+    <section id="pratinjau" class="section section-alt section-anchor">
+      <div class="container">
+        <div class="section-head">
+          <a href="#pratinjau" class="hash-pill" data-copy-hash="#pratinjau" title="Salin tautan #pratinjau">#PratinjauApp</a>
+          <h2>Empat halaman rapi di dalam <code>/member-area</code></h2>
+          <p>Klik tiap tab untuk melihat isi halaman yang langsung tersedia setelah kamu masuk ke akun ooDOOIT.</p>
+        </div>
+
+        <div class="preview-tabs" role="tablist" aria-label="Pilih halaman member area">
+          <button type="button" class="preview-tab active" data-preview="dashboard" role="tab" aria-selected="true">Ringkasan</button>
+          <button type="button" class="preview-tab" data-preview="wallets" role="tab" aria-selected="false">Saldo &amp; Dompet</button>
+          <button type="button" class="preview-tab" data-preview="recap" role="tab" aria-selected="false">Rekap Bulanan</button>
+          <button type="button" class="preview-tab" data-preview="profile" role="tab" aria-selected="false">Profil &amp; Target</button>
+        </div>
+
+        <div class="preview-panel card">
+          <div class="preview-panel-copy">
+            <span class="mini-badge" id="prevRouteBadge">/member-area#dashboard</span>
+            <h3 id="prevTitle">Dashboard Ringkasan Arus Kas</h3>
+            <p id="prevDesc">Melihat total saldo semua dompet, pemasukan, pengeluaran, selisih bersih bulan aktif, progres batas pengeluaran, dua grafik utama, serta lima transaksi terbaru dalam satu layar.</p>
+            <ul class="check-list" id="prevBullets">
+              <li>Filter bulan &amp; tahun global di header atas</li>
+              <li>Tombol cepat catat transaksi, transfer saldo &amp; cek tips</li>
+              <li>Grafik arus kas &amp; doughnut kategori pengeluaran</li>
+            </ul>
+            <a href="/member-area#dashboard" id="prevCtaLink" class="btn btn--primary btn--sm" data-member-link>Buka Halaman Ini &rarr;</a>
+          </div>
+          <div class="preview-panel-visual" id="prevVisual"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEKSI 7: #faq (PERTANYAAN UMUM)                           -->
+    <!-- ========================================================= -->
+    <section id="faq" class="section section-anchor">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <a href="#faq" class="hash-pill" data-copy-hash="#faq" title="Salin tautan #faq">#FAQ</a>
+          <h2>Pertanyaan yang sering diajukan</h2>
+          <p>Jawaban singkat seputar penggunaan dan penyimpanan data ooDOOIT.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>Di mana halaman untuk mencatat keuangan bulanannya?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Seluruh fitur pencatatan, manajemen dompet, rekap bulanan, dan pengaturan profil berada di halaman <strong><code>/member-area</code></strong>. Cukup klik tombol <em>Masuk</em> atau <em>Mulai Gratis</em> di halaman ini.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Apakah data keuangan saya aman dan terpisah per akun?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a hidden">
+              <p>Ya. Secara bawaan, ooDOOIT berjalan dalam <strong>Mode Akun Lokal</strong> sehingga tiap akun memiliki ruang data terpisah di browser (<code>localStorage</code>) dan kata sandi di-hash dengan SHA-256. Jika ingin sinkronisasi cloud lintas perangkat, kamu juga dapat mengisi <code>FIREBASE_CONFIG</code> di file <code>member-area/app.js</code>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Apakah transfer antar dompet dihitung sebagai pengeluaran?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a hidden">
+              <p>Tidak. Saat kamu melakukan top up e-wallet atau memindah dana dari bank ke tabungan melalui menu <strong>Transfer Dompet</strong>, saldo kedua dompet langsung diperbarui tanpa menggelembungkan total pemasukan maupun pengeluaran bulanan.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Bagaimana cara kerja pop-up pengingat boros &amp; pujian menabung?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a hidden">
+              <p>ooDOOIT membandingkan total pengeluaranmu dengan <strong>Batas Pengeluaran Bulanan</strong> dan rasio tabunganmu dengan <strong>Target Rasio Tabungan (%)</strong> yang bisa kamu atur di halaman Profil. Jika melewati batas atau defisit, muncul pengingat lengkap dengan tips sesuai kategori terbesar; jika target tercapai, muncul pop-up apresiasi dengan animasi confetti.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Bisakah rekap bulanannya dibuka di Microsoft Excel atau Google Sheets?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a hidden">
+              <p>Bisa. Di halaman <strong>Rekap Bulanan</strong> tersedia tombol <strong>Ekspor CSV</strong> dengan encoding UTF-8 BOM sehingga kolom tanggal, kategori, catatan, dompet, dan nominal tampil rapi di Excel maupun Google Sheets.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Apakah ada tombol untuk mencoba grafik tanpa input banyak transaksi?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a hidden">
+              <p>Ada! Setelah masuk ke <code>/member-area</code>, buka halaman <strong>Profil &amp; Target</strong> lalu tekan tombol <em>Muat Contoh Transaksi</em> untuk langsung mencoba grafik tren 6 bulan, distribusi dompet, lencana, dan pop-up tips.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEKSI 8: #mulai (CTA PENUTUP)                             -->
+    <!-- ========================================================= -->
+    <section id="mulai" class="section section-alt section-anchor">
+      <div class="container">
+        <div class="cta-banner">
+          <a href="#mulai" class="hash-pill hash-pill--light" data-copy-hash="#mulai">#MulaiSekarang</a>
+          <h2>Siap bikin catatan keuangan bulanan lebih rapi bareng ooDOOIT?</h2>
+          <p>Mulai gratis sekarang di <code>/member-area</code> — tanpa ribet setup server, langsung bisa catat pemasukan, pengeluaran, dan cek rasio tabunganmu.</p>
+          <div class="cta-banner-btns">
+            <a href="/member-area?tab=register" class="btn btn--white btn--lg" data-member-link>Daftar Gratis Sekarang</a>
+            <a href="/member-area" class="btn btn--outline-light btn--lg" data-member-link>Masuk Member Area</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">ooDOOIT</span>
+            <span class="brand-tag">Catat Keuangan Bulanan Pintar</span>
+          </div>
+        </div>
+        <p class="footer-about">Aplikasi web pencatat pemasukan, pengeluaran, saldo multi-dompet, rekap bulanan, dan tips pengingat pintar.</p>
+      </div>
+
+      <div>
+        <h4>Hashtag Seksi</h4>
+        <ul class="footer-links">
+          <li><a href="#beranda">#beranda</a></li>
+          <li><a href="#fitur">#fitur</a></li>
+          <li><a href="#cara-kerja">#cara-kerja</a></li>
+          <li><a href="#dompet">#dompet</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Eksplorasi</h4>
+        <ul class="footer-links">
+          <li><a href="#tips-pintar">#tips-pintar</a></li>
+          <li><a href="#pratinjau">#pratinjau</a></li>
+          <li><a href="#faq">#faq</a></li>
+          <li><a href="#mulai">#mulai</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Member Area</h4>
+        <ul class="footer-links">
+          <li><a href="/member-area" data-member-link>Masuk / Login</a></li>
+          <li><a href="/member-area?tab=register" data-member-link>Daftar Akun</a></li>
+          <li><a href="/member-area#wallets" data-member-link>Saldo &amp; Dompet</a></li>
+          <li><a href="/member-area#recap" data-member-link>Rekap Bulanan</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 ooDOOIT. Hak cipta dilindungi.</span>
+      <span>Rute aplikasi catat bulanan: <code>/member-area</code></span>
+    </div>
+  </footer>
+
+  <!-- Toast Salin Hashtag -->
+  <div id="landingToast" class="landing-toast" role="status" aria-live="polite"></div>
+
+  <!-- Script Terpisah -->
+  <script src="landing.js"></script>
+</body>
+</html>
