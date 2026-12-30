@@ -1421,6 +1421,7 @@ service cloud.firestore {
 
     async function persistProfile() {
       if (!currentUser) return;
+      syncLandingAuthCache();
       if (usingCloud && !currentUser.isDemo) {
         await fbDb.collection('users').doc(currentUser.uid).set({ profile: userProfile }, { merge: true });
       } else {
@@ -1520,6 +1521,21 @@ service cloud.firestore {
       document.getElementById('auth-view').classList.remove('hidden');
     }
 
+    function syncLandingAuthCache() {
+      if (!currentUser) {
+        localStorage.removeItem('oodooit_active_uid');
+        localStorage.removeItem('oodooit_active_user');
+        return;
+      }
+      localStorage.setItem('oodooit_active_uid', currentUser.uid);
+      localStorage.setItem('oodooit_active_user', JSON.stringify({
+        name: userProfile.name || (currentUser.email ? currentUser.email.split('@')[0] : 'Pengguna'),
+        email: currentUser.email || '',
+        photoURL: (fbAuth && fbAuth.currentUser && fbAuth.currentUser.photoURL) ? fbAuth.currentUser.photoURL : (userProfile.photoURL || ''),
+        avatarColor: userProfile.avatarColor || 'emerald'
+      }));
+    }
+
     function enterApp() {
       const loader = document.getElementById('auth-loading-view');
       if (loader) loader.classList.add('hidden');
@@ -1527,8 +1543,10 @@ service cloud.firestore {
       document.getElementById('app-view').classList.remove('hidden');
       updateStorageBadges();
       updateSidebarUser();
+      syncLandingAuthCache();
       populateCategoryFilter();
-      const hashRoute = (window.location.hash || '').replace('#', '').toLowerCase();
+      const rawHash = (window.location.hash || '').replace('#', '').toLowerCase();
+      const hashRoute = rawHash === 'settings' ? 'profil' : rawHash;
       navigate(ROUTES.includes(hashRoute) ? hashRoute : 'saldo', false);
       renderAll();
 
@@ -1684,6 +1702,7 @@ service cloud.firestore {
         try { await fbAuth.signOut(); } catch {}
       }
       localStorage.removeItem('oodooit_active_uid');
+      localStorage.removeItem('oodooit_active_user');
       localStorage.removeItem('oodooit_active_demo');
       currentUser = null;
       transactions = [];
@@ -3272,7 +3291,8 @@ service cloud.firestore {
 
       window.addEventListener('hashchange', () => {
         if (!currentUser) return;
-        const h = (window.location.hash || '').replace('#', '').toLowerCase();
+        const rawH = (window.location.hash || '').replace('#', '').toLowerCase();
+        const h = rawH === 'settings' ? 'profil' : rawH;
         if (ROUTES.includes(h) && h !== currentRoute) navigate(h, false);
       });
 
@@ -3297,6 +3317,14 @@ service cloud.firestore {
         }, 5000);
 
         fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+
+        if (localStorage.getItem('oodooit_force_logout') === '1') {
+          localStorage.removeItem('oodooit_force_logout');
+          localStorage.removeItem('oodooit_active_uid');
+          localStorage.removeItem('oodooit_active_user');
+          localStorage.removeItem('oodooit_active_demo');
+          fbAuth.signOut().catch(() => {});
+        }
 
         fbAuth.onAuthStateChanged(async user => {
           authResolved = true;
