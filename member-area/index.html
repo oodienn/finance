@@ -136,6 +136,10 @@
         <span class="text-xl font-extrabold tracking-tight">oo<span class="text-brand-600 dark:text-brand-400">DOOIT</span></span>
       </a>
       <div class="flex items-center gap-2">
+        <button id="auth-lang-toggle" type="button" onclick="toggleAppLanguage()"
+          class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          ID
+        </button>
         <button id="auth-theme-toggle" type="button" aria-label="Ganti tema"
           class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
           <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -253,7 +257,42 @@
               <div class="relative flex justify-center text-xs"><span class="px-3 bg-white dark:bg-slate-900 text-slate-400 font-semibold">atau</span></div>
             </div>
 
+            <!-- Phone OTP Login Panel (hidden by default) -->
+            <div id="phone-login-panel" class="hidden space-y-3 mb-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-extrabold" data-i18n="phone_login_title">Masuk dengan OTP Seluler (SMS)</p>
+                <button type="button" onclick="closePhoneLoginPanel()" class="text-xs font-bold text-slate-400 hover:text-rose-500">✕</button>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1" data-i18n="phone_label">Nomor HP (format internasional)</label>
+                <div class="flex gap-2">
+                  <input id="login-phone-input" type="tel" placeholder="+6281234567890"
+                    class="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                  <button id="btn-send-login-otp" type="button" onclick="sendLoginPhoneOtp()"
+                    class="px-3.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold whitespace-nowrap transition" data-i18n="btn_send_otp">
+                    Kirim OTP
+                  </button>
+                </div>
+              </div>
+              <div id="recaptcha-login-container"></div>
+              <div id="login-otp-step2" class="hidden space-y-2">
+                <label class="block text-[11px] font-bold text-slate-500" data-i18n="otp_code_label">Kode OTP (6 digit)</label>
+                <div class="flex gap-2">
+                  <input id="login-otp-code" type="text" inputmode="numeric" maxlength="6" placeholder="123456"
+                    class="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                  <button type="button" onclick="verifyLoginPhoneOtp()"
+                    class="px-3.5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold whitespace-nowrap transition" data-i18n="btn_verify_login">
+                    Verifikasi
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <div class="space-y-2.5">
+              <button id="phone-login-open-btn" type="button" onclick="openPhoneLoginPanel()"
+                class="w-full py-3 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50/70 dark:bg-brand-950/40 text-brand-700 dark:text-brand-300 hover:bg-brand-100/70 dark:hover:bg-brand-900/50 font-bold text-sm flex items-center justify-center gap-2 transition">
+                <span>📱</span><span data-i18n="btn_phone_login">Masuk dengan No. HP (OTP SMS)</span>
+              </button>
               <button id="google-login-btn" type="button" onclick="handleGoogleLogin()"
                 class="hidden w-full py-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition">
                 <svg class="w-4 h-4" viewBox="0 0 24 24">
@@ -291,7 +330,7 @@
           </div>
           <div>
             <span class="text-lg font-extrabold tracking-tight block leading-none">oo<span class="text-brand-600 dark:text-brand-400">DOOIT</span></span>
-            <span class="text-[10px] font-mono text-slate-400">/member-area/</span>
+            <span id="sidebar-subtitle" class="text-[10px] font-semibold text-slate-400">Area Member</span>
           </div>
         </a>
       </div>
@@ -307,44 +346,33 @@
       </div>
 
       <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
-        <button type="button" data-route="saldo" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
-          <span class="flex items-center gap-3"><span>💰</span><span>Saldo</span></span>
-          <span class="text-[10px] font-mono opacity-60">#saldo</span>
+        <button type="button" data-route="saldo" class="side-nav-btn w-full flex items-center px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <span class="flex items-center gap-3"><span>💰</span><span data-i18n="nav_saldo">Saldo</span></span>
         </button>
-        <button type="button" data-route="transaksi" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
-          <span class="flex items-center gap-3"><span>📝</span><span>Transaksi</span></span>
-          <span class="text-[10px] font-mono opacity-60">#transaksi</span>
+        <button type="button" data-route="transaksi" class="side-nav-btn w-full flex items-center px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <span class="flex items-center gap-3"><span>📝</span><span data-i18n="nav_transaksi">Transaksi</span></span>
         </button>
-        <button type="button" data-route="rekap" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
-          <span class="flex items-center gap-3"><span>📊</span><span>Rekap Bulanan</span></span>
-          <span class="text-[10px] font-mono opacity-60">#rekap</span>
+        <button type="button" data-route="rekap" class="side-nav-btn w-full flex items-center px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <span class="flex items-center gap-3"><span>📊</span><span data-i18n="nav_rekap">Rekap Bulanan</span></span>
         </button>
-        <button type="button" data-route="chat" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
-          <span class="flex items-center gap-3"><span>🤖</span><span>Chat &amp; Scan Struk</span></span>
-          <span class="text-[10px] font-mono opacity-60">#chat</span>
+        <button type="button" data-route="chat" class="side-nav-btn w-full flex items-center px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <span class="flex items-center gap-3"><span>🤖</span><span data-i18n="nav_chat">Chat &amp; Scan Struk</span></span>
         </button>
-        <button type="button" data-route="tips" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
-          <span class="flex items-center gap-3"><span>🔔</span><span>Tips Pintar</span></span>
-          <span class="text-[10px] font-mono opacity-60">#tips</span>
+        <button type="button" data-route="tips" class="side-nav-btn w-full flex items-center px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <span class="flex items-center gap-3"><span>🔔</span><span data-i18n="nav_tips">Tips Pintar</span></span>
         </button>
-        <button type="button" data-route="profil" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
-          <span class="flex items-center gap-3"><span>👤</span><span>Profil &amp; Akun</span></span>
-          <span class="text-[10px] font-mono opacity-60">#profil</span>
+        <button type="button" data-route="profil" class="side-nav-btn w-full flex items-center px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <span class="flex items-center gap-3"><span>👤</span><span data-i18n="nav_profil">Profil &amp; Akun</span></span>
         </button>
-        <button type="button" data-route="settings" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
-          <span class="flex items-center gap-3"><span>⚙️</span><span>Settings</span></span>
-          <span class="text-[10px] font-mono opacity-60">#settings</span>
+        <button type="button" data-route="settings" class="side-nav-btn w-full flex items-center px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <span class="flex items-center gap-3"><span>⚙️</span><span data-i18n="nav_settings">Settings</span></span>
         </button>
 
         <div class="pt-4 mt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-1">
           <button type="button" onclick="openTxModal('expense')"
             class="w-full py-2.5 px-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-            <span>+ Catat Transaksi</span>
+            <span data-i18n="btn_add_tx">+ Catat Transaksi</span>
           </button>
-          <a href="../" data-home-link="true"
-            class="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-            <span>←</span><span>Kembali ke Landing Page</span>
-          </a>
         </div>
       </nav>
 
@@ -396,6 +424,10 @@
             🔔
           </button>
 
+          <button id="app-lang-toggle" type="button" onclick="toggleAppLanguage()" aria-label="Ganti bahasa"
+            class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            ID
+          </button>
           <button id="app-theme-toggle" type="button" aria-label="Ganti tema"
             class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
             <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1015,11 +1047,45 @@
                   <button type="button" onclick="handleForgotPassword()" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">
                     Kirim link reset via email
                   </button>
-                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm hover:opacity-90 transition">
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm hover:opacity-90 transition" data-i18n="btn_change_pw">
                     Ubah Password
                   </button>
                 </div>
               </form>
+
+              <!-- Hubungkan Nomor HP (OTP SMS) -->
+              <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-base font-bold" data-i18n="set_phone_title">Nomor HP &amp; OTP Seluler (SMS)</h3>
+                    <p class="text-xs text-slate-500 mt-0.5" data-i18n="set_phone_desc">Tautkan nomor HP agar bisa login cepat menggunakan kode OTP SMS bawaan Firebase.</p>
+                  </div>
+                  <span id="set-phone-status-badge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">Belum terhubung</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-500 mb-1" data-i18n="phone_label">Nomor HP (format internasional)</label>
+                  <div class="flex gap-2">
+                    <input id="set-phone-input" type="tel" placeholder="+6281234567890"
+                      class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                    <button id="btn-send-link-otp" type="button" onclick="sendSettingsPhoneOtp()"
+                      class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold whitespace-nowrap transition" data-i18n="btn_send_otp">
+                      Kirim OTP
+                    </button>
+                  </div>
+                </div>
+                <div id="recaptcha-settings-container"></div>
+                <div id="set-otp-step2" class="hidden space-y-2 pt-1">
+                  <label class="block text-xs font-bold text-slate-500" data-i18n="otp_code_label">Kode OTP (6 digit)</label>
+                  <div class="flex gap-2">
+                    <input id="set-otp-code" type="text" inputmode="numeric" maxlength="6" placeholder="123456"
+                      class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                    <button type="button" onclick="verifySettingsPhoneOtp()"
+                      class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold whitespace-nowrap transition" data-i18n="btn_link_phone">
+                      Verifikasi &amp; Tautkan
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- Kolom Kanan: Preferensi & Danger Zone -->
@@ -1049,9 +1115,16 @@
                   </div>
                   <input id="set-daily-popup" type="checkbox" class="w-5 h-5 accent-brand-600 rounded" />
                 </label>
-                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                  <span class="text-slate-500 font-semibold">Mata Uang &amp; Bahasa</span>
-                  <span class="font-bold">IDR (Rp) • Bahasa Indonesia</span>
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-semibold" data-i18n="set_lang_label">Bahasa Aplikasi</p>
+                    <p class="text-xs text-slate-500">IDR (Rp)</p>
+                  </div>
+                  <select id="set-lang-select" onchange="setAppLanguage(this.value)"
+                    class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <option value="id">🇮🇩 Bahasa Indonesia</option>
+                    <option value="en">🇬🇧 English</option>
+                  </select>
                 </div>
                 <button type="button" onclick="exportBackupJSON()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
                   ⬇ Unduh Backup Data (JSON)
@@ -1795,16 +1868,33 @@
     }
 
     async function handleForgotPassword() {
-      const email = document.getElementById('login-email').value.trim();
-      if (!usingCloud) {
-        return showToast('Mode lokal: hubungi catatan pribadimu atau daftar akun baru.', 'ℹ️');
+      if (currentUser?.isDemo) {
+        return showToast('Akun Demo tidak dapat mengirim link reset sandi.', 'ℹ️');
       }
-      if (!email) return showAuthError('Isi dulu alamat email kamu di kolom di atas.');
+
+      const inApp = !document.getElementById('app-view').classList.contains('hidden');
+      const email = (
+        inApp
+          ? (currentUser?.email || document.getElementById('set-email')?.value || '')
+          : (document.getElementById('login-email')?.value || '')
+      ).trim();
+
+      if (!usingCloud) {
+        return showToast('Status server offline: fitur reset via email tidak tersedia.', 'ℹ️');
+      }
+      if (!email) {
+        return inApp
+          ? showToast('Email akun tidak ditemukan.', '⚠️')
+          : showAuthError('Isi dulu alamat email kamu di kolom di atas.');
+      }
+
       try {
         await fbAuth.sendPasswordResetEmail(email);
-        showToast('Link reset sandi dikirim ke email kamu!', '📩');
+        showToast(`Link reset sandi dikirim ke ${email}!`, '📩');
       } catch (err) {
-        showAuthError('Gagal kirim reset: ' + err.message);
+        const msg = 'Gagal kirim reset: ' + (err.message || 'Coba beberapa saat lagi.');
+        if (inApp) showToast(msg, '⚠️');
+        else showAuthError(msg);
       }
     }
 
@@ -2476,6 +2566,9 @@
       document.getElementById('set-income').value = userProfile.monthlyIncome || '';
       document.getElementById('set-auto-popup').checked = Boolean(userProfile.autoPopup);
       document.getElementById('set-daily-popup').checked = Boolean(userProfile.dailyPopup);
+      const langSelEl = document.getElementById('set-lang-select');
+      if (langSelEl) langSelEl.value = currentLang;
+      if (typeof updatePhoneBadge === 'function') updatePhoneBadge();
     }
 
     function confirmDeleteAccount() {
@@ -3587,6 +3680,265 @@
         }
       }
     });
+  
+    /*************************************************************************
+     * BAHASA (INDONESIA / ENGLISH)
+     *************************************************************************/
+    const I18N = {
+      id: {
+        area_member: 'Area Member',
+        nav_saldo: 'Saldo',
+        nav_transaksi: 'Transaksi',
+        nav_rekap: 'Rekap Bulanan',
+        nav_chat: 'Chat & Scan Struk',
+        nav_tips: 'Tips Pintar',
+        nav_profil: 'Profil & Akun',
+        nav_settings: 'Settings',
+        btn_add_tx: '+ Catat Transaksi',
+        phone_login_title: 'Masuk dengan OTP Seluler (SMS)',
+        phone_label: 'Nomor HP (format internasional)',
+        btn_send_otp: 'Kirim OTP',
+        otp_code_label: 'Kode OTP (6 digit)',
+        btn_verify_login: 'Verifikasi',
+        btn_phone_login: 'Masuk dengan No. HP (OTP SMS)',
+        btn_change_pw: 'Ubah Password',
+        set_phone_title: 'Nomor HP & OTP Seluler (SMS)',
+        set_phone_desc: 'Tautkan nomor HP agar bisa login cepat menggunakan kode OTP SMS bawaan Firebase.',
+        btn_link_phone: 'Verifikasi & Tautkan',
+        set_lang_label: 'Bahasa Aplikasi',
+        phone_linked: 'Terhubung',
+        phone_unlinked: 'Belum terhubung',
+        titles: {
+          saldo: 'Ringkasan Saldo',
+          transaksi: 'Catat Transaksi',
+          rekap: 'Rekap Keuangan Bulanan',
+          chat: 'Asisten Chat & Scan Struk',
+          tips: 'Tips & Pop-Up Pintar',
+          profil: 'Profil & Akun',
+          settings: 'Pengaturan Akun'
+        }
+      },
+      en: {
+        area_member: 'Member Area',
+        nav_saldo: 'Balance',
+        nav_transaksi: 'Transactions',
+        nav_rekap: 'Monthly Recap',
+        nav_chat: 'Chat & Receipt Scan',
+        nav_tips: 'Smart Tips',
+        nav_profil: 'Profile & Account',
+        nav_settings: 'Settings',
+        btn_add_tx: '+ Add Transaction',
+        phone_login_title: 'Sign in with Mobile OTP (SMS)',
+        phone_label: 'Phone Number (international format)',
+        btn_send_otp: 'Send OTP',
+        otp_code_label: 'OTP Code (6 digits)',
+        btn_verify_login: 'Verify',
+        btn_phone_login: 'Sign in with Phone (SMS OTP)',
+        btn_change_pw: 'Change Password',
+        set_phone_title: 'Phone Number & SMS OTP',
+        set_phone_desc: 'Link your phone number for quick sign-in using Firebase SMS OTP codes.',
+        btn_link_phone: 'Verify & Link',
+        set_lang_label: 'App Language',
+        phone_linked: 'Linked',
+        phone_unlinked: 'Not linked',
+        titles: {
+          saldo: 'Balance Overview',
+          transaksi: 'Transactions',
+          rekap: 'Monthly Financial Recap',
+          chat: 'Chat Assistant & Receipt Scan',
+          tips: 'Smart Tips & Pop-Ups',
+          profil: 'Profile & Account',
+          settings: 'Account Settings'
+        }
+      }
+    };
+
+    let currentLang = localStorage.getItem('oodooit_lang') || 'id';
+
+    function applyLanguage(lang) {
+      currentLang = (lang === 'en') ? 'en' : 'id';
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const sub = document.getElementById('sidebar-subtitle');
+      if (sub) sub.textContent = dict.area_member;
+
+      Object.keys(dict.titles).forEach(k => { ROUTE_TITLES[k] = dict.titles[k]; });
+      const topTitle = document.getElementById('topbar-title');
+      if (topTitle && ROUTE_TITLES[currentRoute]) topTitle.textContent = ROUTE_TITLES[currentRoute];
+
+      const langBadge = currentLang.toUpperCase();
+      const authToggle = document.getElementById('auth-lang-toggle');
+      const appToggle = document.getElementById('app-lang-toggle');
+      if (authToggle) authToggle.textContent = langBadge;
+      if (appToggle) appToggle.textContent = langBadge;
+
+      const langSel = document.getElementById('set-lang-select');
+      if (langSel) langSel.value = currentLang;
+
+      updatePhoneBadge();
+    }
+
+    async function setAppLanguage(lang) {
+      localStorage.setItem('oodooit_lang', lang);
+      applyLanguage(lang);
+      if (currentUser && !currentUser.isDemo) {
+        userProfile.lang = lang;
+        try { await persistProfile(); } catch {}
+      }
+      showToast(lang === 'en' ? 'Language switched to English' : 'Bahasa diubah ke Bahasa Indonesia', '🌐');
+    }
+
+    function toggleAppLanguage() {
+      setAppLanguage(currentLang === 'id' ? 'en' : 'id');
+    }
+
+    /*************************************************************************
+     * OTP SELULER (SMS) — FIREBASE PHONE AUTH
+     *************************************************************************/
+    let loginRecaptchaVerifier = null;
+    let loginConfirmationResult = null;
+    let settingsRecaptchaVerifier = null;
+    let settingsConfirmationResult = null;
+
+    function normalizePhoneID(raw) {
+      let s = String(raw || '').replace(/[^0-9+]/g, '');
+      if (s.startsWith('08')) s = '+62' + s.slice(1);
+      else if (s.startsWith('62') && !s.startsWith('+')) s = '+' + s;
+      return s;
+    }
+
+    function openPhoneLoginPanel() {
+      if (!usingCloud) {
+        return showAuthError(currentLang === 'en'
+          ? 'Server is offline. SMS OTP requires online Firebase connection.'
+          : 'Status server offline. Login OTP SMS membutuhkan koneksi Firebase online.');
+      }
+      showAuthError('');
+      document.getElementById('phone-login-panel').classList.remove('hidden');
+    }
+
+    function closePhoneLoginPanel() {
+      document.getElementById('phone-login-panel').classList.add('hidden');
+      document.getElementById('login-otp-step2').classList.add('hidden');
+    }
+
+    async function sendLoginPhoneOtp() {
+      if (!usingCloud || !fbAuth) {
+        return showAuthError('Firebase belum terhubung.');
+      }
+      const phone = normalizePhoneID(document.getElementById('login-phone-input').value);
+      if (!/^\+\d{9,15}$/.test(phone)) {
+        return showAuthError(currentLang === 'en'
+          ? 'Enter a valid phone number, e.g. +6281234567890'
+          : 'Masukkan nomor HP valid, contoh: +6281234567890');
+      }
+      const btn = document.getElementById('btn-send-login-otp');
+      btn.disabled = true;
+      btn.textContent = '...';
+      try {
+        if (!loginRecaptchaVerifier) {
+          loginRecaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-login-container', { size: 'normal' });
+        }
+        loginConfirmationResult = await fbAuth.signInWithPhoneNumber(phone, loginRecaptchaVerifier);
+        document.getElementById('login-otp-step2').classList.remove('hidden');
+        showToast(currentLang === 'en' ? `OTP sent to ${phone}` : `Kode OTP dikirim ke ${phone}!`, '📩');
+      } catch (err) {
+        showAuthError((currentLang === 'en' ? 'Failed to send OTP: ' : 'Gagal kirim OTP: ') + (err.message || 'Coba lagi.'));
+        try { if (loginRecaptchaVerifier) { loginRecaptchaVerifier.clear(); loginRecaptchaVerifier = null; } } catch {}
+      } finally {
+        btn.disabled = false;
+        btn.textContent = I18N[currentLang].btn_send_otp;
+      }
+    }
+
+    async function verifyLoginPhoneOtp() {
+      if (!loginConfirmationResult) return showAuthError('Kirim kode OTP terlebih dahulu.');
+      const code = (document.getElementById('login-otp-code').value || '').trim();
+      if (code.length < 6) return showAuthError(currentLang === 'en' ? 'Enter the 6-digit OTP code.' : 'Masukkan 6 digit kode OTP.');
+      try {
+        const cred = await loginConfirmationResult.confirm(code);
+        currentUser = { uid: cred.user.uid, email: cred.user.email || cred.user.phoneNumber, isDemo: false };
+        localStorage.removeItem('oodooit_active_demo');
+        await loadCloudAccountData(cred.user.uid, cred.user.displayName || cred.user.phoneNumber || 'Member');
+        showToast(currentLang === 'en' ? 'Signed in with SMS OTP!' : 'Berhasil masuk dengan OTP SMS!', '🎉');
+        enterApp();
+      } catch (err) {
+        showAuthError((currentLang === 'en' ? 'Invalid OTP: ' : 'Kode OTP salah: ') + (err.message || 'Periksa kembali.'));
+      }
+    }
+
+    function updatePhoneBadge() {
+      const badge = document.getElementById('set-phone-status-badge');
+      const inp = document.getElementById('set-phone-input');
+      if (!badge) return;
+      const phone = (fbAuth?.currentUser?.phoneNumber) || userProfile.phoneNumber || '';
+      if (phone) {
+        badge.textContent = `${I18N[currentLang].phone_linked}: ${phone}`;
+        badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+        if (inp && !inp.value) inp.value = phone;
+      } else {
+        badge.textContent = I18N[currentLang].phone_unlinked;
+        badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500';
+      }
+    }
+
+    async function sendSettingsPhoneOtp() {
+      if (currentUser?.isDemo) {
+        return showToast(currentLang === 'en' ? 'Demo account cannot link phone number.' : 'Akun Demo tidak dapat menautkan nomor HP.', 'ℹ️');
+      }
+      if (!usingCloud || !fbAuth?.currentUser) {
+        return showToast(currentLang === 'en' ? 'Server is offline.' : 'Status server offline: fitur OTP tidak tersedia.', 'ℹ️');
+      }
+      const phone = normalizePhoneID(document.getElementById('set-phone-input').value);
+      if (!/^\+\d{9,15}$/.test(phone)) {
+        return showToast(currentLang === 'en' ? 'Use format +6281234567890' : 'Gunakan format +6281234567890', '⚠️');
+      }
+      const btn = document.getElementById('btn-send-link-otp');
+      btn.disabled = true;
+      btn.textContent = '...';
+      try {
+        if (!settingsRecaptchaVerifier) {
+          settingsRecaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-settings-container', { size: 'normal' });
+        }
+        settingsConfirmationResult = await fbAuth.currentUser.linkWithPhoneNumber(phone, settingsRecaptchaVerifier);
+        document.getElementById('set-otp-step2').classList.remove('hidden');
+        showToast(currentLang === 'en' ? `OTP sent to ${phone}` : `Kode OTP dikirim ke ${phone}!`, '📩');
+      } catch (err) {
+        showToast((currentLang === 'en' ? 'Failed: ' : 'Gagal kirim OTP: ') + (err.message || 'Coba lagi.'), '⚠️');
+        try { if (settingsRecaptchaVerifier) { settingsRecaptchaVerifier.clear(); settingsRecaptchaVerifier = null; } } catch {}
+      } finally {
+        btn.disabled = false;
+        btn.textContent = I18N[currentLang].btn_send_otp;
+      }
+    }
+
+    async function verifySettingsPhoneOtp() {
+      if (!settingsConfirmationResult) return showToast('Kirim kode OTP terlebih dahulu.', '⚠️');
+      const code = (document.getElementById('set-otp-code').value || '').trim();
+      if (code.length < 6) return showToast('Masukkan 6 digit kode OTP.', '⚠️');
+      try {
+        const res = await settingsConfirmationResult.confirm(code);
+        userProfile.phoneNumber = res.user?.phoneNumber || normalizePhoneID(document.getElementById('set-phone-input').value);
+        await persistProfile();
+        document.getElementById('set-otp-step2').classList.add('hidden');
+        updatePhoneBadge();
+        showToast(currentLang === 'en' ? 'Phone number linked!' : 'Nomor HP berhasil ditautkan!', '✓');
+      } catch (err) {
+        showToast((currentLang === 'en' ? 'Invalid OTP: ' : 'Verifikasi gagal: ') + (err.message || 'Periksa kode.'), '⚠️');
+      }
+    }
+
+    // Apply saved language on initial load & inside renderSettingsPage
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLanguage(localStorage.getItem('oodooit_lang') || 'id');
+    });
+
   </script>
 </body>
 </html>
